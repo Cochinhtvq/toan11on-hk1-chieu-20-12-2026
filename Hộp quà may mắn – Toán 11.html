@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hộp quà may mắn – Toán 11</title>
+<meta name="claude:search" content="Trò chơi ôn thi học kì I Toán 11 dạng mở hộp quà may mắn: học sinh mở 22 hộp quà, mỗi hộp là một câu hỏi trắc nghiệm, đúng sai hoặc trả lời ngắn, làm trong 90 phút. Chấm điểm theo thang điểm thi tốt nghiệp THPT và chỉ hiện lời giải chi tiết sau khi nộp bài. Giao diện đỏ – vàng như hộp quà, giống một phòng thi trực tuyến kiểu trò chơi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#1b0d10);--card:light-dark(#ffffff,#2a1519);--ink:light-dark(#2a1216,#fbeee6);--mute:light-dark(#7a5a5e,#c9a9ab);--red:#b3122e;--red2:light-dark(#8a0c22,#e0405c);--gold:#f4b400;--teal:light-dark(#0b7a75,#3cc8c0);--line:light-dark(#f0dccb,#4a2a30);--ok:light-dark(#178a3e,#4fd37c);--bad:light-dark(#c8202f,#ff6b73);--okbg:light-dark(#e6f6ea,#123522);--badbg:light-dark(#fde8ea,#3d1419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(244,180,0,.35),transparent 40%),radial-gradient(circle at 10% 110%,rgba(255,255,255,.12),transparent 45%);pointer-events:none}
+header .wrap{padding-block:22px;position:relative;z-index:1;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:2px 0 0;opacity:.9}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:99px;font-size:14px;white-space:nowrap}
+</style>
+<header><div class="wrap">
+  <div><h1>Hộp quà may mắn</h1><p>Ôn tập cuối học kì I · Toán 11 · Đề minh họa số 2</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">22 hộp quà</span><span class="chip">90 phút</span><span class="chip">Thang điểm 10</span></div>
+</div></header>
+
+<style>
+#intro .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-block:28px;align-items:center}
+@media(max-width:760px){#intro .grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+#intro h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.rules{margin:0;padding-left:20px}.rules li{margin:6px 0}
+.parts{display:grid;gap:10px;margin:16px 0}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.part b{font-size:15px}.part span{color:var(--mute);font-size:14px}
+.bar{grid-column:1/-1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.big{background:var(--gold);color:#3a1a00;font-weight:700;font-size:18px;padding:12px 28px;border-radius:14px;box-shadow:0 4px 0 #b07f00}
+.big:hover{filter:brightness(1.05)}.big:active{transform:translateY(2px);box-shadow:0 2px 0 #b07f00}
+.big:disabled{opacity:.55;cursor:not-allowed}
+label.nm{display:block;font-weight:600;margin:14px 0 6px}
+input.tx{font:inherit;font-size:16px;width:100%;max-width:360px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.hero{display:flex;justify-content:center}
+.hero svg{width:min(100%,380px);height:auto}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<section id="intro" class="wrap">
+  <div class="grid">
+    <div class="hero"><svg viewBox="0 0 300 280" aria-hidden="true">
+      <ellipse cx="150" cy="262" rx="110" ry="12" fill="#000" opacity=".12"/>
+      <g class="bob"><rect x="55" y="120" width="190" height="135" rx="10" fill="#b3122e"/><rect x="138" y="120" width="24" height="135" fill="#f4b400"/>
+      <g transform="rotate(-12 60 110)"><rect x="40" y="88" width="220" height="38" rx="8" fill="#d81b3c"/><rect x="138" y="88" width="24" height="38" fill="#f4b400"/>
+      <path d="M150 88 C110 40 80 70 118 88Z M150 88 C190 40 220 70 182 88Z" fill="#f4b400"/></g>
+      <g fill="#f4b400"><path d="M150 60 l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" opacity=".95"/></g>
+      <text x="150" y="205" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="46" fill="#fff">?</text></g>
+      <g fill="#f4b400" opacity=".8"><circle cx="40" cy="60" r="5"/><circle cx="262" cy="50" r="4"/><circle cx="250" cy="150" r="3"/><circle cx="30" cy="170" r="3"/></g>
+    </svg></div>
+    <div class="card">
+      <h2>Mở hết 22 hộp quà để hoàn thành bài thi</h2>
+      <ul class="rules">
+        <li>Mỗi hộp quà chứa một câu hỏi, được xáo ngẫu nhiên. Bấm vào hộp để mở và trả lời.</li>
+        <li>Có thể mở lại hộp để sửa đáp án bất cứ lúc nào trước khi nộp.</li>
+        <li>Thời gian làm bài <b>90 phút</b>. Hết giờ bài tự động được nộp.</li>
+        <li>Chỉ nộp được khi đã trả lời <b>tất cả</b> các câu. Đáp án và lời giải chi tiết hiện ra sau khi nộp.</li>
+      </ul>
+      <div class="parts">
+        <div class="part"><b>Phần I · 12 câu nhiều lựa chọn</b><span>0,25 điểm/câu · 3 điểm</span><div class="bar"><i style="width:30%"></i></div></div>
+        <div class="part"><b>Phần II · 4 câu đúng sai</b><span>tối đa 1 điểm/câu · 4 điểm</span><div class="bar"><i style="width:40%"></i></div></div>
+        <div class="part"><b>Phần III · 6 câu trả lời ngắn</b><span>0,5 điểm/câu · 3 điểm</span><div class="bar"><i style="width:30%"></i></div></div>
+      </div>
+      <p class="note">Phần II chấm như thi tốt nghiệp THPT: đúng 1 ý được 0,1 điểm; 2 ý được 0,25; 3 ý được 0,5; đủ 4 ý được 1 điểm. Các câu tự luận của đề gốc đã được chuyển thành câu đúng sai và trả lời ngắn.</p>
+      <label class="nm" for="nm">Họ và tên (không bắt buộc)</label>
+      <input class="tx" id="nm" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off">
+      <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="big" id="go">Bắt đầu làm bài</button><span class="note" id="resumeNote"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#play{padding-bottom:40px}
+.bar2{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar2 .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.timer{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--red2);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.timer.low{color:var(--bad);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.55}}
+.prog{flex:1 1 200px;max-width:380px}.prog .bar{height:12px}.prog .bar i{background:var(--teal);transition:width .4s}
+.prog small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.send{background:var(--red);color:#fff;font-weight:700;padding:0 20px}.send:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:18px 0 6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;margin-top:10px}
+.gift{background:none;padding:0;position:relative;border-radius:16px;display:flex;flex-direction:column;align-items:center;color:var(--ink);transition:transform .15s}
+.gift:hover{transform:translateY(-4px) rotate(-1deg)}
+.gift svg{width:100%;max-width:120px;height:auto;overflow:visible}
+.gift .lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:20px 34px}
+.gift.open .lid{transform:translate(-6px,-14px) rotate(-22deg)}
+.gift .glow{opacity:0;transition:opacity .4s}.gift.open .glow{opacity:1}
+.gift .num{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
+.gift .tag{font-size:12px;color:var(--mute);margin-top:2px;min-height:18px}
+.gift.open .tag{color:var(--teal);font-weight:600}
+</style>
+<section id="play" class="hide">
+  <div class="bar2"><div class="wrap">
+    <div class="timer" id="timer" aria-live="off"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="tleft">90:00</span></div>
+    <div class="prog"><small id="ptext">Đã trả lời 0/22 câu</small><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+    <button class="send" id="send" disabled>Nộp bài</button>
+  </div></div>
+  <div class="wrap">
+    <div class="legend"><span><i style="background:var(--red)"></i>Hộp chưa mở / chưa trả lời xong</span><span><i style="background:var(--teal)"></i>Đã trả lời</span></div>
+    <div class="boxes" id="boxes"></div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,5,8,.6);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.sheet{background:var(--card);border-radius:22px;width:min(780px,100%);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}}
+.sh-top{background:var(--red);color:#fff;border-radius:22px 22px 0 0;padding:16px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sh-top h3{font-size:24px}.sh-top p{margin:0;font-size:14px;opacity:.9}
+.x{background:rgba(255,255,255,.18);color:#fff;width:44px;font-size:22px;flex:none}
+.sh-body{padding:20px}
+.qtext{font-size:17px}
+.gsvg{max-width:min(100%,280px)!important}.fig{display:block;max-width:min(100%,420px);margin:12px auto;background:#fff;border-radius:10px;padding:6px}
+.dt{border-collapse:collapse;margin:10px 0;font-size:15px;background:var(--card)}
+.dt th,.dt td{border:1px solid var(--line);padding:6px 12px;text-align:center;white-space:nowrap}
+.dt tr:first-child th{background:light-dark(#fff1de,#3a1e22)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);padding:10px 14px;color:var(--ink);min-height:56px}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:2px solid var(--line)}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--teal);background:light-dark(#e4f5f4,#0f3533)}.opt.sel .L{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tf{display:grid;gap:10px;margin-top:16px}
+.tfrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tfrow .k{font-weight:700;color:var(--red2)}
+.tfb{display:flex;gap:6px}
+.tfb button{width:52px;background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:700}
+.tfb button.on.t{background:var(--ok);border-color:var(--ok);color:#fff}.tfb button.on.f{background:var(--bad);border-color:var(--bad);color:#fff}
+@media(max-width:560px){.tfrow{grid-template-columns:auto minmax(0,1fr)}.tfb{grid-column:1/-1;justify-content:flex-end}}
+.short{margin-top:16px}.short input{max-width:220px;font-size:22px;font-weight:700;text-align:center;letter-spacing:4px}
+.sh-foot{display:flex;justify-content:space-between;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+.nav{background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:0 16px;font-weight:600}
+.saved{color:var(--teal);font-size:14px;align-self:center}
+.wish{font-style:italic}
+</style>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="sheet" id="sheet">
+    <div class="sh-top"><div><h3 id="mtitle">Hộp quà</h3><p class="wish" id="mwish"></p></div><button class="x" id="mclose" aria-label="Đóng">×</button></div>
+    <div class="sh-body" id="mbody"></div>
+    <div class="sh-foot"><button class="nav" id="mprev">← Hộp trước</button><span class="saved" id="msaved"></span><button class="nav" id="mnext">Hộp tiếp →</button></div>
+  </div>
+</div>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:30;background:rgba(20,5,8,.6);display:grid;place-items:center;padding:16px}
+.dlg .card{max-width:440px;width:100%;text-align:center}
+.dlg h3{font-size:26px;margin-bottom:8px}
+.dlg .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+</style>
+<div class="dlg hide" id="dlg"><div class="card"><h3 id="dtitle"></h3><p id="dtext"></p><div class="row"><button class="nav" id="dno">Làm tiếp</button><button class="big" id="dyes">Nộp bài</button></div></div></div>
+
+<style>
+#result{padding-block:28px 60px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:700px){.score{grid-template-columns:minmax(0,1fr)}}
+.ring{width:200px;height:200px;margin:auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-family:"Baloo 2",system-ui,sans-serif;font-size:58px;line-height:1;color:var(--red2)}
+.ring span{color:var(--mute);font-size:14px}
+.score h2{font-size:clamp(28px,4.5vw,42px);margin-bottom:6px}
+.pbars{display:grid;gap:12px;margin-top:16px}
+.pbars .bar{height:14px}.pbars .bar i{background:var(--teal)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 14px;align-items:center}
+.filters h2{font-size:30px;margin-right:auto}
+.fb{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:0 14px;font-weight:600}.fb.on{background:var(--red);border-color:var(--red);color:#fff}
+.sec{font-family:"Baloo 2",system-ui,sans-serif;font-size:22px;margin:22px 0 8px;color:var(--red2)}
+.rq{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.rq.ok{border-left-color:var(--ok)}.rq.bad{border-left-color:var(--bad)}.rq.mid{border-left-color:var(--gold)}
+.rqh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.rqh b{font-family:"Baloo 2",system-ui,sans-serif;font-size:20px}
+.badge{padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.mid{background:light-dark(#fff3cf,#3a2e0a);color:light-dark(#8a6100,#f4c84a)}
+.ro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:560px){.ro{grid-template-columns:minmax(0,1fr)}}
+.ro div{border:2px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;gap:8px;align-items:center}
+.ro div.c{border-color:var(--ok);background:var(--okbg)}.ro div.w{border-color:var(--bad);background:var(--badbg)}
+.ro small{margin-left:auto;font-weight:700;font-size:12px;white-space:nowrap}
+.sol{margin-top:12px;background:light-dark(#fff8e6,#2e2310);border-radius:12px;padding:12px 14px}
+.sol h4{margin:0 0 4px;font-size:15px;color:light-dark(#8a6100,#f4c84a)}
+.tfr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.tfr .k{font-weight:700}
+.yours{font-size:14px;color:var(--mute)}
+.yours b.ok{color:var(--ok)}.yours b.bad{color:var(--bad)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+</style>
+<section id="result" class="wrap hide">
+  <div class="card score">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div><b id="total">0</b><span>/ 10 điểm</span></div></div>
+    <div><h2 id="rtitle"></h2><p id="rsub" class="note" style="margin:0"></p><div class="pbars" id="pbars"></div>
+      <div style="margin-top:18px"><button class="big" id="again">Làm lại từ đầu</button></div></div>
+  </div>
+  <div class="filters"><h2>Đáp án và lời giải chi tiết</h2><button class="fb on" data-f="all">Tất cả</button><button class="fb" data-f="bad">Câu làm sai</button><button class="fb" data-f="ok">Câu làm đúng</button></div>
+  <div id="review"></div>
+</section>
+<canvas id="confetti"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const R = String.raw;
+const T = (h, rows) => '<div class="scroll"><table class="dt"><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map((x, i) => (i ? '<td>' : '<th>') + x + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table></div>';
+const svgWrap = (w, h, body) => '<svg class="fig gsvg" viewBox="0 0 ' + w + ' ' + h + '" font-family="serif" font-style="italic" font-size="15" fill="none" stroke="#222" stroke-width="1.6">' + body + '</svg>';
+const L = (x, y, t) => '<text x="' + x + '" y="' + y + '" fill="#222" stroke="none">' + t + '</text>';
+const dash = 'stroke-dasharray="5 4"';
+const pt = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="#222" stroke="none"/>';
+
+/* Hình hộp ABCD.A'B'C'D' với tâm O, O' */
+const FIG_BOX = svgWrap(260, 215,
+  '<path d="M40 180 L160 180 L200 140 M40 180 L40 80 M160 180 L160 80 M200 140 L200 40 M40 80 L160 80 L200 40 L80 40 Z"/>' +
+  '<path ' + dash + ' d="M40 180 L80 140 L200 140 M80 140 L80 40"/>' +
+  '<path ' + dash + ' stroke="#b3122e" d="M40 180 L200 140 M160 180 L80 140 M40 80 L200 40 M160 80 L80 40 M120 160 L120 60"/>' +
+  pt(120, 160) + pt(120, 60) +
+  L(22, 198, 'A') + L(158, 200, 'B') + L(206, 146, 'C') + L(62, 136, 'D') + L(18, 80, "A'") + L(164, 96, "B'") + L(206, 40, "C'") + L(66, 34, "D'") + L(124, 176, 'O') + L(124, 56, "O'"));
+
+/* Hình chóp S.ABCD đáy hình bình hành tâm O, M trung điểm SB */
+const FIG_PYR = svgWrap(260, 230,
+  '<path d="M120 25 L40 200 L160 200 L210 150 Z M120 25 L160 200"/>' +
+  '<path ' + dash + ' d="M40 200 L90 150 L210 150 M120 25 L90 150"/>' +
+  '<path ' + dash + ' stroke="#b3122e" d="M40 200 L210 150 M160 200 L90 150 M125 175 L140 112.5"/>' +
+  pt(125, 175) + pt(140, 112.5) +
+  L(114, 18, 'S') + L(24, 214, 'A') + L(158, 218, 'B') + L(216, 156, 'C') + L(72, 148, 'D') + L(118, 194, 'O') + L(146, 112, 'M'));
+
+/* Hình chóp S.ABCD đáy hình thang AB // CD, AB = 2CD */
+const FIG_TRAP = svgWrap(260, 230,
+  '<path d="M120 25 L30 200 L210 200 L170 150 Z M120 25 L210 200"/>' +
+  '<path ' + dash + ' d="M30 200 L80 150 L170 150 M120 25 L80 150"/>' +
+  '<path stroke="#b3122e" d="M165 112.5 L120 200 L170 150"/>' +
+  pt(165, 112.5) + pt(120, 200) +
+  L(114, 18, 'S') + L(14, 214, 'A') + L(212, 216, 'B') + L(176, 150, 'C') + L(62, 148, 'D') + L(172, 112, 'I') + L(115, 218, 'J'));
+
+const QUESTIONS = [
+/* ================= PHẦN I ================= */
+{part:1,n:1,q:R`Cho cấp số nhân $(u_n)$ có $u_1=1$ và công bội $q=2$. Số hạng $u_5$ bằng`,
+opts:[R`$8$`,R`$16$`,R`$32$`,R`$10$`],ans:'B',
+sol:R`Công thức số hạng tổng quát của cấp số nhân: $u_n=u_1\cdot q^{n-1}$.<br>$u_5=u_1\cdot q^4=1\cdot2^4=16$.<br><b>Lưu ý:</b> số mũ là $n-1=4$, không phải $5$ (nếu dùng $2^5$ sẽ ra $32$, sai).`},
+
+{part:1,n:2,q:R`Cho mẫu số liệu ghép nhóm về chiều cao (đơn vị: cm) của một nhóm cây với các nhóm $[20;30)$, $[30;40)$, $[40;50)$. Giá trị đại diện của nhóm $[30;40)$ là`,
+opts:[R`$35$`,R`$30$`,R`$70$`,R`$10$`],ans:'A',
+sol:R`Giá trị đại diện của nhóm $[a;b)$ là trung điểm $\dfrac{a+b}{2}$.<br>Với nhóm $[30;40)$: $\dfrac{30+40}{2}=35$.`},
+
+{part:1,n:3,q:R`Trong không gian, cho ba điểm $A, B, C$ không thẳng hàng. Có bao nhiêu mặt phẳng đi qua cả ba điểm $A, B, C$?`,
+opts:[R`$3$`,R`$1$`,R`$0$`,R`$2$`],ans:'B',
+sol:R`Tính chất thừa nhận: qua ba điểm không thẳng hàng có <b>một và chỉ một</b> mặt phẳng.<br>Vậy có đúng $1$ mặt phẳng, đó là mặt phẳng $(ABC)$.`},
+
+{part:1,n:4,q:R`Trong không gian, cho hai đường thẳng phân biệt $a, b$ cùng song song với đường thẳng $c$. Khẳng định nào sau đây đúng?`,
+opts:[R`$a\parallel b$`,R`$a$ cắt $b$`,R`$a$ và $b$ chéo nhau`,R`$a\perp b$`],ans:'A',
+sol:R`Tính chất bắc cầu: hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau.<br>Từ $a\parallel c$ và $b\parallel c$ suy ra $a\parallel b$.`},
+
+{part:1,n:5,q:R`Cho đường thẳng $d$ không nằm trong mặt phẳng $(Q)$ và $d$ song song với một đường thẳng $d'$ nằm trong $(Q)$. Khẳng định nào sau đây đúng?`,
+opts:[R`$d$ cắt $(Q)$`,R`$d\parallel(Q)$`,R`$d\subset(Q)$`,R`$d\perp(Q)$`],ans:'B',
+sol:R`Định lí (điều kiện để đường thẳng song song với mặt phẳng): nếu $d\not\subset(Q)$ và $d$ song song với một đường thẳng $d'$ nằm trong $(Q)$ thì $d\parallel(Q)$.<br>Ở đây $d\parallel d'\subset(Q)$ và $d\not\subset(Q)$ nên $d\parallel(Q)$.`},
+
+{part:1,n:6,q:R`$\lim\limits_{n\to+\infty}\dfrac{2^n+1}{3\cdot2^n-1}$ bằng`,
+opts:[R`$\dfrac13$`,R`$\dfrac23$`,R`$3$`,R`$+\infty$`],ans:'A',
+sol:R`Chia cả tử và mẫu cho $2^n$:<br>$\lim\limits_{n\to+\infty}\dfrac{2^n+1}{3\cdot2^n-1}=\lim\limits_{n\to+\infty}\dfrac{1+\left(\frac12\right)^n}{3-\left(\frac12\right)^n}=\dfrac{1+0}{3-0}=\dfrac13$<br>(vì $\left(\frac12\right)^n\to0$ khi $n\to+\infty$).`},
+
+{part:1,n:7,q:R`$\lim\limits_{x\to-1}\left(2x^2+x+3\right)$ bằng`,
+opts:[R`$4$`,R`$2$`,R`$3$`,R`$0$`],ans:'A',
+sol:R`Hàm đa thức liên tục trên $\mathbb{R}$ nên chỉ cần thay $x=-1$:<br>$2\cdot(-1)^2+(-1)+3=2-1+3=4$.`},
+
+{part:1,n:8,q:R`Cho cấp số nhân $(u_n)$ có $u_1=2$ và công bội $q=3$. Tổng $4$ số hạng đầu tiên của cấp số nhân đó bằng`,
+opts:[R`$80$`,R`$162$`,R`$242$`,R`$40$`],ans:'A',
+sol:R`Công thức tổng $n$ số hạng đầu: $S_n=\dfrac{u_1\left(q^n-1\right)}{q-1}$.<br>$S_4=\dfrac{2\left(3^4-1\right)}{3-1}=\dfrac{2\cdot80}{2}=80$.<br><b>Kiểm tra lại:</b> $2+6+18+54=80$.`},
+
+{part:1,n:9,q:R`Thời gian ôn tập môn Toán mỗi ngày (đơn vị: phút) của $10$ học sinh được thống kê trong bảng sau:` + T(['Thời gian (phút)','$[0;10)$','$[10;20)$','$[20;30)$'],[['Số học sinh','$2$','$5$','$3$']]) + R`Số trung bình cộng của mẫu số liệu ghép nhóm trên là`,
+opts:[R`$16$`,R`$15$`,R`$14$`,R`$17$`],ans:'A',
+sol:R`Giá trị đại diện của các nhóm lần lượt là $5;\ 15;\ 25$.<br>$\bar x=\dfrac{5\cdot2+15\cdot5+25\cdot3}{10}=\dfrac{10+75+75}{10}=\dfrac{160}{10}=16$ (phút).`},
+
+{part:1,n:10,q:R`Hàm số nào sau đây liên tục trên $\mathbb{R}$?`,
+opts:[R`$y=\dfrac1x$`,R`$y=\sqrt x$`,R`$y=2x^3-x+5$`,R`$y=\tan x$`],ans:'C',
+sol:R`• $y=2x^3-x+5$ là hàm đa thức nên liên tục trên $\mathbb{R}$.<br>• $y=\dfrac1x$ không xác định (gián đoạn) tại $x=0$.<br>• $y=\sqrt x$ chỉ xác định với $x\ge0$.<br>• $y=\tan x$ gián đoạn tại $x=\dfrac\pi2+k\pi$.`},
+
+{part:1,n:11,q:R`Cho cấp số nhân lùi vô hạn $6;\ -3;\ \dfrac32;\ -\dfrac34;\ \ldots$ Tổng $S$ của cấp số nhân lùi vô hạn đó bằng`,
+opts:[R`$4$`,R`$6$`,R`$12$`,R`$3$`],ans:'A',
+sol:R`Cấp số nhân có $u_1=6$, công bội $q=\dfrac{-3}{6}=-\dfrac12$ (thỏa $|q|\lt1$).<br>Tổng cấp số nhân lùi vô hạn: $S=\dfrac{u_1}{1-q}=\dfrac{6}{1+\frac12}=\dfrac{6}{\frac32}=4$.<br><b>Lưu ý:</b> $q$ âm nên mẫu là $1-\left(-\frac12\right)=1+\frac12$. Nếu nhầm thành $1-\frac12$ sẽ ra $12$.`},
+
+{part:1,n:12,q:R`Cho hình chóp $S.ABCD$ có đáy là hình thang $(AB\parallel CD)$ và $AB=2CD$. Gọi $I, J$ lần lượt là trung điểm $SB$ và $AB$. Mặt phẳng nào song song với mặt phẳng $(SAD)$?`,
+opts:[R`$(SJC)$`,R`$(ICB)$`,R`$(IJB)$`,R`$(IJC)$`],ans:'D',
+sol:FIG_TRAP + R`• $I, J$ là trung điểm $SB, AB$ nên $IJ$ là đường trung bình của tam giác $SAB$, suy ra $IJ\parallel SA$.<br>• $J$ là trung điểm $AB$ và $AB=2CD$ nên $AJ=CD$; lại có $AJ\parallel CD$. Do đó $AJCD$ là hình bình hành, suy ra $JC\parallel AD$.<br>• Mặt phẳng $(IJC)$ chứa hai đường thẳng cắt nhau $IJ, JC$ lần lượt song song với $SA, AD$ nằm trong $(SAD)$.<br>Vậy $(IJC)\parallel(SAD)$.<br><b>Loại các phương án khác:</b> $(SJC)$ có điểm chung $S$ với $(SAD)$; $(ICB)$ chính là $(SBC)$ và $(IJB)$ chính là $(SAB)$, cả hai đều đi qua $S$ nên cắt $(SAD)$.`},
+
+/* ================= PHẦN II ================= */
+{part:2,n:1,q:R`Chiều cao (đơn vị: cm) của $40$ cây giống sau một thời gian gieo trồng được thống kê trong bảng sau:` + T(['Chiều cao (cm)','$[10;20)$','$[20;30)$','$[30;40)$','$[40;50)$','$[50;60)$'],[['Số cây','$3$','$10$','$10$','$10$','$7$']]),
+intro:R`Cỡ mẫu $n=40$. Giá trị đại diện các nhóm: $15;\ 25;\ 35;\ 45;\ 55$. Tần số cộng dồn: $3;\ 13;\ 23;\ 33;\ 40$.`,
+items:[
+{t:R`Giá trị đại diện của nhóm $[30;40)$ là $35$.`,ans:true,
+sol:R`Giá trị đại diện là trung điểm của nhóm: $\dfrac{30+40}{2}=35$.`},
+{t:R`Số trung bình cộng của mẫu số liệu ghép nhóm trên là $37$ cm.`,ans:true,
+sol:R`$\bar x=\dfrac{15\cdot3+25\cdot10+35\cdot10+45\cdot10+55\cdot7}{40}=\dfrac{45+250+350+450+385}{40}=\dfrac{1480}{40}=37$ (cm).`},
+{t:R`Người trồng đặt mục tiêu "ít nhất một nửa số cây cao từ $35$ cm trở lên". Dựa vào trung vị của mẫu số liệu, có thể kết luận mục tiêu này đã đạt được.`,ans:true,
+sol:R`$\dfrac n2=20$. Vì $13\lt20\le23$ nên nhóm chứa trung vị là $[30;40)$.<br>$M_e=30+\dfrac{20-13}{10}\cdot10=37$.<br>Trung vị $37\ge35$ nghĩa là khoảng một nửa số cây cao từ $37$ cm trở lên, tức là cũng cao từ $35$ cm trở lên. Vậy mục tiêu đạt được.`},
+{t:R`Những cây thuộc $25\%$ thấp nhất (xét theo tứ phân vị thứ nhất) có chiều cao dưới $25$ cm.`,ans:false,
+sol:R`$\dfrac n4=10$. Vì $3\lt10\le13$ nên nhóm chứa $Q_1$ là $[20;30)$.<br>$Q_1=20+\dfrac{10-3}{10}\cdot10=27$.<br>Vậy $25\%$ số cây thấp nhất có chiều cao dưới $27$ cm, không phải dưới $25$ cm.`}
+]},
+
+{part:2,n:2,q:R`Cho hình hộp $ABCD.A'B'C'D'$. Gọi $O$ là tâm hình bình hành $ABCD$ và $O'$ là tâm hình bình hành $A'B'C'D'$.` + FIG_BOX,
+intro:R`Nhắc lại: các mặt của hình hộp là hình bình hành, hai mặt đối diện song song với nhau.`,
+items:[
+{t:R`Giao tuyến của hai mặt phẳng $(ACC'A')$ và $(BDD'B')$ là đường thẳng $OO'$.`,ans:true,
+sol:R`$O=AC\cap BD$ nên $O$ thuộc cả hai mặt phẳng. Tương tự $O'=A'C'\cap B'D'$ cũng thuộc cả hai mặt phẳng.<br>Hai mặt phẳng phân biệt có hai điểm chung $O, O'$ nên giao tuyến là $OO'$.`},
+{t:R`Giao tuyến của hai mặt phẳng $(ABCD)$ và $(CDD'C')$ là đường thẳng song song với $AD$.`,ans:false,
+sol:R`$(ABCD)\cap(CDD'C')=CD$. Mà $CD$ cắt $AD$ tại $D$, nên giao tuyến không song song với $AD$.`},
+{t:R`Đường thẳng $A'C$ song song với mặt phẳng $(ABCD)$.`,ans:false,
+sol:R`Điểm $C$ vừa thuộc $A'C$ vừa thuộc $(ABCD)$, còn $A'\notin(ABCD)$. Vậy $A'C$ cắt $(ABCD)$ tại $C$, không song song.`},
+{t:R`Mặt phẳng $(AB'D')$ song song với mặt phẳng $(BC'D)$.`,ans:true,
+sol:R`• $AB'C'D$ là hình bình hành ($AD\parallel B'C'$, $AD=B'C'$) nên $AB'\parallel DC'$.<br>• $ABC'D'$ là hình bình hành nên $AD'\parallel BC'$.<br>$(AB'D')$ chứa hai đường thẳng cắt nhau $AB', AD'$ lần lượt song song với $DC', BC'$ nằm trong $(BC'D)$. Vậy $(AB'D')\parallel(BC'D)$.`}
+]},
+
+{part:2,n:3,q:R`Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-9}{x-3} & \text{khi } x\ne3\\[4pt] 5 & \text{khi } x=3\end{cases}$. Xét tính liên tục của hàm số $f(x)$ tại điểm $x=3$.`,
+src:'Chuyển từ câu 3 tự luận',
+intro:R`Hàm số $f(x)$ liên tục tại $x=3$ khi và chỉ khi $\lim\limits_{x\to3}f(x)=f(3)$.`,
+items:[
+{t:R`$f(3)=5$.`,ans:true,
+sol:R`Theo định nghĩa của hàm số, khi $x=3$ thì $f(3)=5$.`},
+{t:R`$\lim\limits_{x\to3}f(x)=6$.`,ans:true,
+sol:R`Với $x\ne3$: $f(x)=\dfrac{(x-3)(x+3)}{x-3}=x+3$.<br>Do đó $\lim\limits_{x\to3}f(x)=\lim\limits_{x\to3}(x+3)=6$.`},
+{t:R`Hàm số $f(x)$ liên tục tại điểm $x=3$.`,ans:false,
+sol:R`Vì $\lim\limits_{x\to3}f(x)=6\ne f(3)=5$ nên $f(x)$ <b>không</b> liên tục (gián đoạn) tại $x=3$.`},
+{t:R`Nếu thay giá trị $f(3)=5$ bằng $f(3)=6$ thì hàm số mới liên tục tại điểm $x=3$.`,ans:true,
+sol:R`Khi đó $\lim\limits_{x\to3}f(x)=6=f(3)$ nên hàm số liên tục tại $x=3$.`}
+]},
+
+{part:2,n:4,q:R`Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$ là trung điểm của $SB$.` + FIG_PYR,
+src:'Chuyển từ câu 4 tự luận',
+intro:R`$O$ là tâm hình bình hành nên $O$ là trung điểm của $AC$ và $BD$.`,
+items:[
+{t:R`Giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC)$ là đường thẳng đi qua $S$ và song song với $AD$.`,ans:true,
+sol:R`$S$ là điểm chung của $(SAD)$ và $(SBC)$.<br>Hai mặt phẳng lần lượt chứa hai đường thẳng song song $AD$ và $BC$ (vì $ABCD$ là hình bình hành).<br>Theo định lí giao tuyến, giao tuyến là đường thẳng đi qua $S$ và song song với $AD$ (và $BC$).`},
+{t:R`Đường thẳng $OM$ song song với đường thẳng $SD$.`,ans:true,
+sol:R`$M$ là trung điểm $SB$, $O$ là trung điểm $BD$ nên $OM$ là đường trung bình của tam giác $SBD$. Suy ra $OM\parallel SD$.`},
+{t:R`Đường thẳng $OM$ song song với mặt phẳng $(SCD)$.`,ans:true,
+sol:R`Ta có $OM\parallel SD$ và $SD\subset(SCD)$; mà $OM\not\subset(SCD)$ (vì $O\notin(SCD)$). Vậy $OM\parallel(SCD)$.`},
+{t:R`Đường thẳng $OM$ song song với mặt phẳng $(SAC)$.`,ans:false,
+sol:R`$O$ là trung điểm $AC$ nên $O\in(SAC)$; còn $M\notin(SAC)$. Do đó $OM$ cắt $(SAC)$ tại $O$, không song song.`}
+]},
+
+/* ================= PHẦN III ================= */
+{part:3,n:1,q:R`Hình hộp $ABCD.A'B'C'D'$ có bao nhiêu cạnh song song với cạnh $AB$ (không kể chính cạnh $AB$)?` + FIG_BOX,
+ans:'3',num:3,
+sol:R`Hình hộp có $12$ cạnh, chia thành $3$ nhóm, mỗi nhóm $4$ cạnh song song với nhau.<br>Các cạnh song song với $AB$ là: $CD$, $A'B'$, $C'D'$.<br>Vậy có $3$ cạnh.`},
+
+{part:3,n:2,q:R`Tính $\lim\limits_{x\to1}\dfrac{\sqrt{3x+1}-2}{x-1}$.`,
+ans:'0,75',num:0.75,
+sol:R`Thay $x=1$ được dạng $\dfrac00$, nên nhân cả tử và mẫu với biểu thức liên hợp $\sqrt{3x+1}+2$:<br>$\dfrac{\sqrt{3x+1}-2}{x-1}=\dfrac{(3x+1)-4}{(x-1)\left(\sqrt{3x+1}+2\right)}=\dfrac{3(x-1)}{(x-1)\left(\sqrt{3x+1}+2\right)}=\dfrac{3}{\sqrt{3x+1}+2}$.<br>Do đó $\lim\limits_{x\to1}\dfrac{3}{\sqrt{3x+1}+2}=\dfrac{3}{2+2}=\dfrac34=0{,}75$.<br><b>Lưu ý:</b> ghi vào phiếu là $0{,}75$.`},
+
+{part:3,n:3,q:R`Một quả bóng cao su được thả rơi từ độ cao $16$ m. Sau mỗi lần chạm đất, bóng nảy lên có độ cao bằng một nửa độ cao của lần rơi ngay trước đó. Sau lần chạm đất thứ $3$, bóng nảy lên cao bao nhiêu mét?`,
+ans:'2',num:2,
+sol:R`Độ cao các lần nảy lên tạo thành cấp số nhân với công bội $q=\dfrac12$:<br>• Sau lần chạm đất thứ nhất: $u_1=16\cdot\dfrac12=8$ (m).<br>• Sau lần thứ hai: $u_2=4$ (m).<br>• Sau lần thứ ba: $u_3=u_1\cdot q^2=8\cdot\left(\dfrac12\right)^2=2$ (m).`},
+
+{part:3,n:4,q:R`Tổng chi phí để sản xuất $x$ sản phẩm là $T(x)=5x+600$ (nghìn đồng). Chi phí trung bình để sản xuất mỗi sản phẩm là $C(x)=\dfrac{T(x)}{x}$. Khi $x\to+\infty$, $C(x)$ tiến tới giá trị bao nhiêu (nghìn đồng)?`,
+ans:'5',num:5,
+sol:R`$C(x)=\dfrac{5x+600}{x}=5+\dfrac{600}{x}$.<br>Khi $x\to+\infty$ thì $\dfrac{600}{x}\to0$, nên $C(x)\to5$ (nghìn đồng).<br><b>Ý nghĩa:</b> sản xuất càng nhiều thì chi phí cố định $600$ nghìn được chia cho càng nhiều sản phẩm, nên chi phí trung bình gần với $5$ nghìn đồng mỗi sản phẩm.`},
+
+{part:3,n:5,q:R`Tính giới hạn $\lim\limits_{n\to+\infty}\dfrac{5n^2-n+2}{n^2+3n}$.`,
+src:'Chuyển từ câu 1 tự luận',
+ans:'5',num:5,
+sol:R`Chia cả tử và mẫu cho $n^2$ (lũy thừa cao nhất):<br>$\lim\limits_{n\to+\infty}\dfrac{5n^2-n+2}{n^2+3n}=\lim\limits_{n\to+\infty}\dfrac{5-\frac1n+\frac{2}{n^2}}{1+\frac3n}=\dfrac{5-0+0}{1+0}=5$.<br><b>Mẹo:</b> tử và mẫu cùng bậc thì giới hạn bằng tỉ số hai hệ số của lũy thừa cao nhất: $\dfrac51=5$.`},
+
+{part:3,n:6,q:R`Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=\dfrac12$ và công bội $q=2$. Tìm $u_5$.`,
+src:'Chuyển từ câu 2 tự luận',
+ans:'8',num:8,
+sol:R`$u_5=u_1\cdot q^4=\dfrac12\cdot2^4=\dfrac12\cdot16=8$.`}
+];
+
+</script>
+<script>
+{
+const KEY = 'hopqua-toan11-hk1-de2';
+const N = QUESTIONS.length;
+const DUR = 90 * 60 * 1000;
+const COLORS = [['#b3122e','#f4b400'],['#d9480f','#fff1c2'],['#6a1b9a','#f4b400'],['#1565c0','#ffd54f'],['#c2185b','#ffe082']];
+const WISH = ['Chúc bạn may mắn!','Bình tĩnh, tự tin nhé!','Hộp này có quà điểm 10!','Đọc kĩ đề là thắng một nửa!','Cố lên, bạn làm được!','Một câu dễ đang chờ bạn!','Tập trung nào!','Quà may mắn dành cho bạn!'];
+const PN = {1:'Phần I',2:'Phần II',3:'Phần III'};
+const TYPE = {1:'Nhiều lựa chọn',2:'Đúng sai',3:'Trả lời ngắn'};
+const $ = id => document.getElementById(id);
+let st = {};
+let cur = -1, tick = null;
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const fmt = x => (Math.round(x * 100) / 100).toString().replace('.', ',');
+const math = el => { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:'$',right:'$',display:false}],throwOnError:false}); };
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function answered(qi){
+  const q = QUESTIONS[qi], a = st.ans[qi];
+  if (q.part === 1) return !!a;
+  if (q.part === 2) return Array.isArray(a) && a.every(v => v === true || v === false);
+  return typeof a === 'string' && a.trim() !== '';
+}
+const doneCount = () => QUESTIONS.reduce((s, _, i) => s + (answered(i) ? 1 : 0), 0);
+
+function giftSVG(i, open){
+  const [c, r] = COLORS[i % COLORS.length];
+  return `<svg viewBox="0 0 120 110" aria-hidden="true">
+  <g class="glow"><circle cx="60" cy="48" r="26" fill="#f4b400" opacity=".35"/><path d="M60 30 l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="#f4b400"/></g>
+  <rect x="18" y="48" width="84" height="56" rx="6" fill="${open ? '#0b7a75' : c}"/>
+  <rect x="54" y="48" width="12" height="56" fill="${r}"/>
+  <g class="lid"><rect x="12" y="34" width="96" height="18" rx="5" fill="${open ? '#139c95' : c}" style="filter:brightness(1.15)"/><rect x="54" y="34" width="12" height="18" fill="${r}"/>
+  <path d="M60 34 C42 12 28 26 46 34Z M60 34 C78 12 92 26 74 34Z" fill="${r}"/></g>
+  <text class="num" x="60" y="86" text-anchor="middle" font-size="22" fill="#fff">${open ? '✓' : i + 1}</text></svg>`;
+}
+
+function drawBoxes(){
+  $('boxes').innerHTML = st.order.map((qi, i) => {
+    const op = answered(qi), q = QUESTIONS[qi];
+    return `<button class="gift ${op ? 'open' : ''}" data-i="${i}" aria-label="Hộp quà ${i + 1}${op ? ', đã trả lời' : ''}">${giftSVG(i, op)}<span class="tag">${st.seen[i] ? 'Hộp ' + (i + 1) + ' · ' + TYPE[q.part] : 'Hộp ' + (i + 1)}</span></button>`;
+  }).join('');
+  const n = doneCount();
+  $('ptext').textContent = `Đã trả lời ${n}/${N} câu`;
+  $('pbar').style.width = (n / N * 100) + '%';
+  $('send').disabled = n < N;
+  $('send').textContent = n < N ? `Nộp bài (còn ${N - n} câu)` : 'Nộp bài';
+}
+
+function openBox(i){
+  cur = i; st.seen[i] = 1; save();
+  const qi = st.order[i], q = QUESTIONS[qi], a = st.ans[qi];
+  $('mtitle').textContent = `Hộp quà số ${i + 1} · ${TYPE[q.part]}`;
+  $('mwish').textContent = WISH[(i * 7 + qi) % WISH.length];
+  let h = `<div class="qtext">${q.q}</div>`;
+  if (q.part === 1) {
+    h += '<div class="opts">' + q.opts.map((o, k) => { const L = 'ABCD'[k]; return `<button class="opt ${a === L ? 'sel' : ''}" data-l="${L}"><span class="L">${L}</span><span>${o}</span></button>`; }).join('') + '</div>';
+  } else if (q.part === 2) {
+    const arr = Array.isArray(a) ? a : [null, null, null, null];
+    h += '<p class="note" style="margin:12px 0 0">Chọn Đ (đúng) hoặc S (sai) cho từng ý.</p><div class="tf">' + q.items.map((it, k) => `<div class="tfrow"><span class="k">${'abcd'[k]})</span><span>${it.t}</span><span class="tfb"><button class="t ${arr[k] === true ? 'on' : ''}" data-k="${k}" data-v="1" aria-label="Ý ${'abcd'[k]} đúng">Đ</button><button class="f ${arr[k] === false ? 'on' : ''}" data-k="${k}" data-v="0" aria-label="Ý ${'abcd'[k]} sai">S</button></span></div>`).join('') + '</div>';
+  } else {
+    h += `<div class="short"><label class="nm" for="sa">Đáp số của bạn</label><input class="tx" id="sa" maxlength="4" inputmode="decimal" autocomplete="off" value="${(a || '').replace(/"/g, '')}" placeholder="...."><p class="note">Như phiếu trả lời thi THPT: tối đa 4 kí tự gồm chữ số, dấu "-" và dấu phẩy, ví dụ 2,35 hoặc -12.</p></div>`;
+  }
+  $('mbody').innerHTML = h;
+  $('msaved').textContent = answered(qi) ? 'Đã lưu đáp án' : '';
+  $('modal').classList.remove('hide');
+  $('modal').scrollTop = 0;
+  math($('mbody'));
+  const sa = $('sa'); if (sa) { sa.addEventListener('input', () => { sa.value = sa.value.replace(/[^0-9,.\-]/g, '').replace('.', ','); st.ans[qi] = sa.value; afterAnswer(qi); }); setTimeout(() => sa.focus(), 50); }
+  drawBoxes();
+}
+
+function afterAnswer(qi){ save(); hotSnap(); $('msaved').textContent = answered(qi) ? 'Đã lưu đáp án' : 'Chưa trả lời đủ'; drawBoxes(); }
+function closeModal(){ $('modal').classList.add('hide'); cur = -1; }
+
+$('mbody').addEventListener('click', e => {
+  if (cur < 0) return;
+  const qi = st.order[cur], q = QUESTIONS[qi];
+  const o = e.target.closest('.opt');
+  if (o && q.part === 1) { st.ans[qi] = o.dataset.l; $('mbody').querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b === o)); afterAnswer(qi); return; }
+  const b = e.target.closest('.tfb button');
+  if (b && q.part === 2) {
+    const arr = Array.isArray(st.ans[qi]) ? st.ans[qi] : [null, null, null, null];
+    const k = +b.dataset.k; arr[k] = b.dataset.v === '1'; st.ans[qi] = arr;
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    afterAnswer(qi);
+  }
+});
+$('mclose').onclick = closeModal;
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+$('mprev').onclick = () => openBox((cur + N - 1) % N);
+$('mnext').onclick = () => openBox((cur + 1) % N);
+document.addEventListener('keydown', e => {
+  if (cur < 0 || e.target.tagName === 'INPUT') { if (e.key === 'Escape') closeModal(); return; }
+  if (e.key === 'Escape') closeModal();
+  else if (e.key === 'ArrowRight') openBox((cur + 1) % N);
+  else if (e.key === 'ArrowLeft') openBox((cur + N - 1) % N);
+  else { const L = e.key.toUpperCase(); if ('ABCD'.includes(L) && L.length === 1) { const b = $('mbody').querySelector(`.opt[data-l="${L}"]`); if (b) b.click(); } }
+});
+$('boxes').addEventListener('click', e => { const g = e.target.closest('.gift'); if (g) openBox(+g.dataset.i); });
+
+function show(id){ ['intro', 'play', 'result'].forEach(s => $(s).classList.toggle('hide', s !== id)); window.scrollTo(0, 0); }
+
+function startTimer(){
+  clearInterval(tick);
+  const up = () => {
+    const left = DUR - (Date.now() - st.start);
+    if (left <= 0) { $('tleft').textContent = '00:00'; finish(true); return; }
+    const s = Math.ceil(left / 1000);
+    $('tleft').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    $('timer').classList.toggle('low', left < 5 * 60 * 1000);
+  };
+  up(); tick = setInterval(up, 1000);
+}
+
+function newGame(){
+  st = {phase:'play', name:$('nm').value.trim(), order:shuffle(QUESTIONS.map((_, i) => i)), ans:{}, seen:{}, start:Date.now()};
+  save(); hotSnap(); enterPlay();
+}
+function enterPlay(){ show('play'); drawBoxes(); startTimer(); }
+
+$('go').onclick = () => { if (st.phase === 'play') enterPlay(); else newGame(); };
+$('send').onclick = () => {
+  $('dtitle').textContent = 'Nộp bài?';
+  const left = DUR - (Date.now() - st.start), m = Math.floor(left / 60000);
+  $('dtext').textContent = `Bạn đã trả lời đủ ${N} câu và còn khoảng ${m} phút. Sau khi nộp sẽ không sửa được đáp án.`;
+  $('dlg').classList.remove('hide'); $('dyes').focus();
+};
+$('dno').onclick = () => $('dlg').classList.add('hide');
+$('dyes').onclick = () => { $('dlg').classList.add('hide'); finish(false); };
+
+function grade(){
+  const P = {1:{pts:0,max:0,ok:0,n:0},2:{pts:0,max:0,ok:0,n:0},3:{pts:0,max:0,ok:0,n:0}};
+  QUESTIONS.forEach(q => P[q.part].max += q.part === 1 ? .25 : q.part === 2 ? 1 : .5);
+  const per = QUESTIONS.map((q, i) => {
+    const a = st.ans[i]; let pts = 0, cls = 'bad', info = {};
+    if (q.part === 1) { if (a === q.ans) { pts = .25; cls = 'ok'; } }
+    else if (q.part === 2) {
+      const arr = Array.isArray(a) ? a : [];
+      const k = q.items.reduce((s, it, j) => s + (arr[j] === it.ans ? 1 : 0), 0);
+      pts = [0, .1, .25, .5, 1][k]; cls = k === 4 ? 'ok' : k === 0 ? 'bad' : 'mid'; info.k = k;
+    } else {
+      const v = parseFloat(String(a || '').replace(',', '.'));
+      if (!isNaN(v) && Math.abs(v - q.num) < 1e-9) { pts = .5; cls = 'ok'; }
+    }
+    P[q.part].pts += pts; P[q.part].n++; if (cls === 'ok') P[q.part].ok++;
+    return {pts, cls, info};
+  });
+  const total = Math.round((P[1].pts + P[2].pts + P[3].pts) * 100) / 100;
+  return {P, per, total};
+}
+
+function finish(timeUp){
+  clearInterval(tick); closeModal(); $('dlg').classList.add('hide');
+  if (st.phase !== 'done') { st.phase = 'done'; st.end = Math.min(Date.now(), st.start + DUR); st.timeUp = !!timeUp; save(); hotSnap(); }
+  renderResult(); if (!st.celebrated) { st.celebrated = 1; save(); confetti(); }
+}
+
+function renderResult(){
+  show('result');
+  const g = grade();
+  $('total').textContent = fmt(g.total);
+  $('arc').setAttribute('stroke-dasharray', (g.total / 10 * 326.7) + ' 400');
+  const t = g.total;
+  $('rtitle').textContent = (st.name ? st.name + ', ' : '') + (t >= 9 ? 'xuất sắc!' : t >= 8 ? 'rất giỏi!' : t >= 6.5 ? 'làm tốt lắm!' : t >= 5 ? 'đạt rồi, cố thêm chút nữa!' : 'đừng nản, xem lời giải và thử lại nhé!');
+  const used = Math.round((st.end - st.start) / 60000);
+  $('rsub').textContent = (st.timeUp ? 'Hết giờ, bài đã được nộp tự động. ' : '') + `Thời gian làm bài: ${used} phút.`;
+  $('pbars').innerHTML = [1, 2, 3].map(p => { const x = g.P[p]; return `<div class="part"><b>${PN[p]} · ${x.ok}/${x.n} câu đúng hoàn toàn</b><span>${fmt(x.pts)}/${x.max} điểm</span><div class="bar"><i style="width:${x.pts / x.max * 100}%"></i></div></div>`; }).join('');
+  renderReview(g, 'all');
+}
+
+function renderReview(g, f){
+  let h = '', last = 0;
+  QUESTIONS.forEach((q, i) => {
+    const r = g.per[i];
+    if (f === 'ok' && r.cls !== 'ok') return;
+    if (f === 'bad' && r.cls === 'ok') return;
+    if (q.part !== last) { last = q.part; h += `<h3 class="sec">${PN[q.part]} · ${TYPE[q.part]}</h3>`; }
+    const a = st.ans[i];
+    const lab = q.part === 2 ? `Đúng ${r.info.k}/4 ý · +${fmt(r.pts)} điểm` : r.cls === 'ok' ? `Đúng · +${fmt(r.pts)} điểm` : 'Sai · 0 điểm';
+    h += `<article class="rq ${r.cls}"><div class="rqh"><b>Câu ${q.n}${q.src ? ` <small class="yours">(${q.src})</small>` : ''}</b><span class="badge ${r.cls}">${lab}</span></div><div class="qtext">${q.q}</div>`;
+    if (q.part === 1) {
+      h += '<div class="ro">' + q.opts.map((o, k) => { const L = 'ABCD'[k]; const c = L === q.ans ? 'c' : L === a ? 'w' : ''; return `<div class="${c}"><b>${L}.</b><span>${o}</span>${L === q.ans ? '<small style="color:var(--ok)">Đáp án đúng</small>' : L === a ? '<small style="color:var(--bad)">Bạn chọn</small>' : ''}</div>`; }).join('') + '</div>';
+      h += `<p class="yours">Bạn chọn: <b class="${r.cls}">${a || '—'}</b> · Đáp án: <b class="ok">${q.ans}</b></p>`;
+      h += `<div class="sol"><h4>Lời giải chi tiết</h4>${q.sol}</div>`;
+    } else if (q.part === 2) {
+      const arr = Array.isArray(a) ? a : [];
+      h += `<div class="sol"><h4>Lời giải chi tiết · Đáp án: ${q.items.map(it => it.ans ? 'Đ' : 'S').join('')}</h4>${q.intro}`;
+      q.items.forEach((it, k) => {
+        const you = arr[k] === true ? 'Đ' : arr[k] === false ? 'S' : '—', ok = arr[k] === it.ans;
+        h += `<div class="tfr"><span class="k">${'abcd'[k]})</span><div><div>${it.t}</div><p class="yours" style="margin:4px 0">Bạn chọn: <b class="${ok ? 'ok' : 'bad'}">${you}</b> · Đáp án: <b class="ok">${it.ans ? 'Đúng' : 'Sai'}</b></p><div><b>${it.ans ? 'Đúng.' : 'Sai.'}</b> ${it.sol}</div></div></div>`;
+      });
+      h += '</div>';
+    } else {
+      const safe = String(a || '—').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+      h += `<p class="yours">Bạn trả lời: <b class="${r.cls}">${safe}</b> · Đáp số: <b class="ok">${q.ans}</b></p><div class="sol"><h4>Lời giải chi tiết</h4>${q.sol}</div>`;
+    }
+    h += '</article>';
+  });
+  $('review').innerHTML = h || '<p class="note">Không có câu nào trong mục này.</p>';
+  math($('review'));
+}
+document.querySelector('.filters').addEventListener('click', e => {
+  const b = e.target.closest('.fb'); if (!b) return;
+  document.querySelectorAll('.fb').forEach(x => x.classList.toggle('on', x === b));
+  renderReview(grade(), b.dataset.f);
+});
+$('again').onclick = () => { st = {phase:'intro'}; save(); hotSnap(); $('resumeNote').textContent = ''; $('go').textContent = 'Bắt đầu làm bài'; show('intro'); };
+
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('confetti'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#f4b400', '#b3122e', '#0b7a75', '#ffffff', '#1565c0'];
+  const ps = Array.from({length:160}, () => ({x:Math.random() * cv.width, y:-20 - Math.random() * cv.height * .5, vx:(Math.random() - .5) * 3, vy:2 + Math.random() * 4, r:Math.random() * 6.3, s:5 + Math.random() * 6, c:cols[Math.floor(Math.random() * cols.length)]}));
+  let f = 0;
+  const step = () => { cx.clearRect(0, 0, cv.width, cv.height); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += .1; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }); if (++f < 220) requestAnimationFrame(step); else cx.clearRect(0, 0, cv.width, cv.height); };
+  step();
+}
+
+function hotSnap(){ try { window.claude?.hot?.snapshot?.(() => st); } catch (e) {} }
+
+function boot(d){
+  let s = d && d.phase ? d : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  st = s && s.phase ? s : {phase:'intro'};
+  hotSnap();
+  if (st.phase === 'play') {
+    if (Date.now() - st.start >= DUR) { finish(true); return; }
+    $('nm').value = st.name || '';
+    $('go').textContent = 'Tiếp tục làm bài';
+    $('resumeNote').textContent = `Bạn đang làm dở (${doneCount()}/${N} câu).`;
+    enterPlay();
+  } else if (st.phase === 'done') renderResult();
+  else show('intro');
+}
+const h = window.claude?.hot;
+if (h?.ready) h.ready(boot); else boot(h?.data ?? {});
+window.addEventListener('load', () => { if (cur >= 0) math($('mbody')); if (st.phase === 'done') math($('review')); });
+}
+</script>
+</body>
+</html>
